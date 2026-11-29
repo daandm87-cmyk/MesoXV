@@ -12,6 +12,7 @@ Live page (when running): https://daandm87-cmyk.github.io/MesoXV/
 | Group | Maps |
 |---|---|
 | Surface | dewpoint, isobars, wind · moisture flux convergence · 1-hour pressure change |
+| Observed vs forecast | dewpoint and temperature: observed minus the baseline HRRR run (shaded) and the newest run (outlines) |
 | Instability | SB / ML (100 mb) / MU CAPE with CIN · 1-hour MLCAPE change · 1-hour MLCIN change (cap weakening) · ML LCL height · 700-500 mb lapse rate |
 | Wind shear | 0-1 and 0-3 km SRH with Bunkers right-mover motion · 0-6 km bulk shear |
 | Composites | STP (fixed layer) · tornado visibility (HP / Classic / LP) · SCP (fixed layer) |
@@ -38,6 +39,17 @@ stronger of the anvil-level (300 mb) and surface storm-relative winds, nudged by
 precipitable water, shown where STP is 0.5 or more, with the critical-angle band
 (85-95 degrees) hatched. Here the surface wind is the 15-minute RTMA analysis and the
 storm motion is the SPC-convention Bunkers right mover.
+
+**Observed vs forecast** is the start of an early-warning set: where is the real
+atmosphere drifting away from the forecast? The 15-minute RTMA dewpoint and temperature
+minus what HRRR forecast for that same moment, on land only, lightly smoothed:
+
+- **Shaded:** against the baseline run, the newest 00/06/12/18Z HRRR (the run a chase
+  day is usually planned on), so the forecast hour grows through the day.
+- **Outlines:** against the newest run, at 4/6/8F, thicker for bigger differences
+  (dashed = drier or cooler). In the first hour after a 00/06/12/18Z run arrives the
+  newest run *is* the baseline, so the outlines use the run an hour older.
+- Orange = more moisture or heating than forecast, purple = less.
 
 Checked against MetPy on identical soundings (CAPE within 2-5 %, CIN and LCL height
 essentially identical) and against HRRR's own CAPE fields (correlation 0.995-0.998).

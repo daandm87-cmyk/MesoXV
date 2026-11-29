@@ -67,7 +67,40 @@ TV_CMAP = LinearSegmentedColormap.from_list("hp_classic_lp", [
 TV_LEVELS = [round(x, 2) for x in np.arange(0, 1.0001, 0.05)]
 
 
+# Observed vs forecast (frame.departures): shaded = RTMA minus the baseline 00/06/12/18Z HRRR
+# run, outlines = minus the newest run, thicker for bigger differences. Orange = more
+# moisture / more heating than forecast, purple = less.
+DEP_LEVELS = [-10, -8, -6, -4, -2, 2, 4, 6, 8, 10]
+# outlines start at 4F: +-2F against a 1-2 h old run was mostly noise and spaghetti
+DEP_LINES = [(-8, 2.8), (-6, 2.0), (-4, 1.2), (4, 1.2), (6, 2.0), (8, 2.8)]
+DEP_POS, DEP_NEG = "#b35806", "#542788"          # the ends of PuOr
+
+
+def _runs_text(d):
+    b, n = d.get("_base_run"), d.get("_new_run")
+    if b is None:
+        return ""
+    s = "shaded: minus HRRR %sZ (baseline, %.0f h fcst)" % (b.strftime("%H"), d["_base_fh"])
+    if n is not None:
+        s += "  ·  outlines: minus HRRR %sZ (%.0f h), thicker = bigger" % (n.strftime("%H"), d["_new_fh"])
+    return s
+
+
+def _dep(key, what, more):
+    def show(d):
+        a = np.abs(d[key + "_base"])
+        return np.fmax(a, np.abs(d[key + "_new"])) if key + "_new" in d else a
+    return dict(title="%s: observed vs HRRR forecast" % what,
+                units=lambda d: "%s (F)  ·  %s  ·  orange = %s than forecast" % (what, _runs_text(d), more),
+                fill=(lambda d: d.get(key + "_base"), DEP_LEVELS, "PuOr_r", "both"),
+                over=[("dep_lines", key + "_new"), RADAR], needs=key + "_base",
+                needs_why="The baseline HRRR run for this time isn't available.",
+                show=(show, 2.0, "observed %ss are within 2F of both HRRR runs" % what.lower()))
+
+
 PRODUCTS = {
+    "tddep": _dep("dtd", "Dewpoint", "moister"),
+    "tdep": _dep("dt", "Temperature", "warmer"),
     "sfc": dict(title="Surface: dewpoint, pressure, wind", units="Dewpoint (F)",
                 fill=(lambda d: f_of(d["td2"]), [40, 45, 50, 55, 58, 60, 62, 64, 66, 68, 70, 72, 75], "YlGnBu", "both"),
                 over=[("isobars",), ("temp",), ("barbs", "u10", "v10")]),
@@ -144,7 +177,7 @@ PRODUCTS = {
                    over=[("cin_line", "mlcin"), RADAR], needs="dmlcin1h",
                    show=(lambda d: np.abs(d["dmlcin1h"]), 25, "no MLCIN changes of 25+ J/kg in unstable air in the last hour")),
 }
-ORDER = ["sfc", "mfc", "pchg", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "lcl", "lr75",
+ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "lcl", "lr75",
          "srh1", "srh1obs", "srh3", "shear", "stp", "tvis", "scp"]
 
 _FEATURES = {}
@@ -170,7 +203,7 @@ def worth_showing(d, grid, product, region):
     The thresholds live in each product's `show` rule above."""
     spec = PRODUCTS[product]
     if spec.get("needs") and spec["needs"] not in d:
-        return False, "This map needs the frame from an hour earlier."
+        return False, spec.get("needs_why", "This map needs the frame from an hour earlier.")
     rule = spec.get("show")
     if rule is None:
         return True, ""
@@ -257,6 +290,17 @@ def render(d, grid, product, region, label, source):
             u, v = d[ov[1]] * KT, d[ov[2]] * KT
             ax.barbs(x[::st], y[::st], u[::st, ::st], v[::st, ::st], length=5.2, linewidth=0.55,
                      color=INK, transform=HRRR_CRS, zorder=4)
+        elif kind == "dep_lines":
+            a = d.get(ov[1])
+            if a is not None and np.isfinite(a).any():
+                halo = [pe.withStroke(linewidth=1.6, foreground="white")]
+                for lev, lw in DEP_LINES:
+                    c = ax.contour(x, y, a, levels=[lev], colors=DEP_POS if lev > 0 else DEP_NEG,
+                                   linewidths=lw, linestyles="solid" if lev > 0 else "dashed",
+                                   transform=HRRR_CRS, zorder=3)
+                    c.set_path_effects([pe.withStroke(linewidth=lw + 1.2, foreground="white")])
+                    for t in ax.clabel(c, fmt="%+d", fontsize=7.5, inline=True):
+                        t.set_path_effects(halo)
         elif kind == "radar":
             if d.get("refl") is not None:
                 z = gaussian_filter(d["refl"], 0.6)
@@ -313,7 +357,7 @@ def render(d, grid, product, region, label, source):
         if spec.get("ticks") and cs_override is None:
             cb.set_ticks(spec["ticks"][0], labels=spec["ticks"][1])
         cb.ax.tick_params(labelsize=8)
-        cb.set_label(spec["units"], fontsize=9)
+        cb.set_label(spec["units"](d) if callable(spec["units"]) else spec["units"], fontsize=9)
     fig.text(0.012, 0.06 / h_in, source, ha="left", va="bottom", fontsize=7.5, color="#555")
     buf = io.BytesIO()
     fig.savefig(buf, format="png")

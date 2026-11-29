@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 
 import numpy as np
+from scipy.ndimage import gaussian_filter
 
 import data
 import grids
@@ -26,6 +27,22 @@ RTMA = [("PRES", "surface"), ("HGT", "surface"), ("TMP", "2 m above ground"),
 
 RTMA_DELAY = dt.timedelta(minutes=18)    # RTMA-RU lands ~15-18 min after valid time
 HRRR_DELAY = dt.timedelta(minutes=55)    # an HRRR run's first hours are up ~50-55 min after init
+
+# Observed vs forecast. Baseline = the newest 00/06/12/18Z run (the run a chase day is
+# planned on); "newest" = the run the frame uses. When the newest run IS the baseline (the
+# first hour after a 00/06/12/18Z run comes in), the outlines use the run an hour older,
+# so both layers are always there.
+HRRR_TQ = [("TMP", "2 m above ground"), ("DPT", "2 m above ground"), ("LAND", "surface")]
+BASE_EVERY_H = 6
+LAPSE_T = 0.0065       # K/m: RTMA's 2 m temperature moved to HRRR's terrain height
+LAPSE_TD = 0.0018      # K/m: same for dewpoint
+DEP_SMOOTH = 1.0       # grid cells (6 km): takes the station-sized speckle out of RTMA - HRRR
+
+
+def forecast_runs(newest):
+    """(baseline run, newest-run outlines) for a frame whose analysis uses `newest`."""
+    base = newest - dt.timedelta(hours=newest.hour % BASE_EVERY_H)
+    return base, (newest if newest != base else newest - dt.timedelta(hours=1))
 
 
 def floor_hour(t):
@@ -57,6 +74,30 @@ class Inputs:
         self._rtma_remap = None
         self._rtma_grid = None
         self._rtma_zs = None
+        self._tq = {}
+
+    def hrrr_tq(self, run, fxx):
+        """HRRR 2 m temperature and dewpoint (K) on the analysis grid, for one forecast hour."""
+        key = (run, fxx)
+        if key not in self._tq:
+            f, hgrid = data.load(data.hrrr_url(run, fxx, "sfc"), HRRR_TQ)
+            self._ensure_grid(hgrid)
+            self._tq[key] = {"t": self.grid.take(f[HRRR_TQ[0]]), "td": self.grid.take(f[HRRR_TQ[1]]),
+                             "land": self.grid.take(f[HRRR_TQ[2]])}
+            if len(self._tq) > 12:
+                self._tq.pop(next(iter(self._tq)))
+        return self._tq[key]
+
+    def hrrr_tq_at(self, run, valid):
+        """Run `run`'s 2 m temperature/dewpoint at `valid`, linear in time between its hours."""
+        h0 = floor_hour(valid)
+        a = valid.minute / 60.0
+        f0 = int((h0 - run).total_seconds() // 3600)
+        x0 = self.hrrr_tq(run, f0)
+        if a == 0:
+            return x0, f0
+        x1 = self.hrrr_tq(run, f0 + 1)
+        return {k: (1 - a) * x0[k] + a * x1[k] for k in x0}, f0
 
     def _ensure_grid(self, hgrid):
         if self.grid is None:
@@ -184,6 +225,42 @@ def make_frame(inp: Inputs, valid: dt.datetime, model_only=False):
         except Exception as e:
             print("   radar wind profiles unavailable: %s" % e, flush=True)
             out["_vad"] = []
+        try:
+            out.update(departures(inp, valid, run, r, hs["zs"]))
+        except Exception as e:
+            print("   forecast check unavailable: %s" % e, flush=True)
+    return out
+
+
+def _smooth(a, sigma):
+    """Gaussian smoothing that leaves gaps (offshore, no RTMA) as gaps."""
+    ok = np.isfinite(a)
+    num = gaussian_filter(np.where(ok, a, 0.0), sigma)
+    den = gaussian_filter(ok.astype(np.float32), sigma)
+    return np.where(ok & (den > 0.2), num / np.maximum(den, 1e-6), np.nan).astype(np.float32)
+
+
+def departures(inp, valid, newest, r, zs_model):
+    """Observed (RTMA) minus forecast 2 m temperature and dewpoint, F, against the baseline
+    (newest 00/06/12/18Z) run -> dt_base/dtd_base and the newest run -> dt_new/dtd_new.
+    A run that isn't posted just leaves its fields out (the maps say so)."""
+    dz = zs_model - r["zs"]
+    t_obs = r["t"] - LAPSE_T * dz
+    td_obs = np.minimum(r["td"] - LAPSE_TD * dz, t_obs)
+    out = {}
+    for tag, run in zip(("base", "new"), forecast_runs(newest)):
+        try:
+            f, fh = inp.hrrr_tq_at(run, valid)
+        except data.Missing as e:
+            print("   %s run for the forecast check unavailable: %s" % (tag, e), flush=True)
+            continue
+        # land only: over the Great Lakes and the Gulf both sides are mostly model, and
+        # RTMA - HRRR there was a lake-sized +6F blob on the first test (2026-06-11)
+        land = f["land"] >= 0.5
+        out["dt_" + tag] = _smooth(np.where(land, (t_obs - f["t"]) * 1.8, np.nan), DEP_SMOOTH)
+        out["dtd_" + tag] = _smooth(np.where(land, (td_obs - f["td"]) * 1.8, np.nan), DEP_SMOOTH)
+        out["_%s_run" % tag] = run
+        out["_%s_fh" % tag] = (valid - run).total_seconds() / 3600.0
     return out
 
 

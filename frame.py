@@ -268,7 +268,40 @@ def make_frame(inp: Inputs, valid: dt.datetime, model_only=False):
             out.update(tc_chance(inp, valid, run, r, hs, out["tconv"]))
         except Exception as e:
             print("   convective-temperature chance unavailable: %s" % e, flush=True)
+        try:
+            out["tc_trig"] = tc_trigger(out, inp.grid.dx)
+        except Exception as e:
+            print("   storm trigger unavailable: %s" % e, flush=True)
     return out
+
+
+# Where the convective temperature is reached, how likely is a NEW storm (MRMS 40 dBZ within
+# ~20 km in the next 30-90 min)? Logistic model fitted 2026-11-29 on 5 days (2026-04-17,
+# 04-29, 06-11, 06-21, 2025-07-10; ~400,000 reached points without a storm within 40 km).
+# Held out by day: predicted 0-5 % -> 4 % observed, 30 %+ -> 32 %; mean AUC 0.74. Mid-level
+# and low-level humidity (entrainment: dry air aloft kills thermals) matter most, then
+# surface convergence and a boundary nearby. HRRR 700 mb vertical motion added nothing.
+TRIG_W = {"b": -5.2098, "rh70_50": 2.6933, "rh85_70": 3.3726, "conv15": 0.0757, "dist_bnd": -0.00376}
+TRIG_CONV_CLIP = 6.0        # 1e-5 s-1, as in the fit
+TRIG_DIST_CAP_KM = 300.0
+TRIG_CLASSES = (0.08, 0.20)  # < 8 %: cumulus likely, 8-20 %: storms possible, >= 20 %: storms favoured
+
+
+def tc_trigger(d, dx_m):
+    """Chance (0-1) of a new storm within ~90 min where the convective temperature is
+    reached (NaN elsewhere)."""
+    from scipy.ndimage import distance_transform_edt
+    bnd = d.get("bnd_obs_dens")
+    if bnd is not None:
+        bnd = bnd | d["bnd_obs_moist"]
+    dist = (distance_transform_edt(~bnd) * dx_m / 1000.0 if bnd is not None and bnd.any()
+            else np.full(d["t2"].shape, TRIG_DIST_CAP_KM))
+    s = (TRIG_W["b"] + TRIG_W["rh70_50"] * d["rh70_50"] + TRIG_W["rh85_70"] * d["rh85_70"]
+         + TRIG_W["conv15"] * np.clip(d["conv15"], -TRIG_CONV_CLIP, TRIG_CONV_CLIP)
+         + TRIG_W["dist_bnd"] * np.minimum(dist, TRIG_DIST_CAP_KM))
+    p = 1.0 / (1.0 + np.exp(-s))
+    reached = np.isfinite(d["tconv"]) & ((d["t2"] - d["tconv"]) * 1.8 >= -1.0)
+    return np.where(reached, p, np.nan).astype(np.float32)
 
 
 # Chance to reach the convective temperature: a time-lagged ensemble of the last TC_RUNS

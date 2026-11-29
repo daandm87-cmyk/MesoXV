@@ -72,8 +72,18 @@ mixed-layer moisture, heated at the surface, rises freely all the way: no more t
 of negative area anywhere between the surface and its equilibrium level, and at least
 250 J/kg of CAPE. That also counts a cap above cloud base (a 700 mb warm nose), which the
 textbook cloud-base construction misses. The map shows the observed temperature minus it:
-purples = degrees still to go, orange = reached. (A parcel can't start colder than the air
-it sits in, so "how far above" isn't measurable.)
+purples = degrees still to go. (A parcel can't start colder than the air it sits in, so
+"how far above" isn't measurable.)
+
+Reaching it doesn't mean storms everywhere, so **reached** is split into three oranges by
+the chance of a new storm within about 90 minutes: cumulus likely (under 8 %), storms
+possible (8-20 %), storms favoured (20 % or more). The chance comes from a logistic model
+fitted on a radar check of five days (2026-04-17, 04-29, 06-11, 06-21 and 2025-07-10, about
+400,000 reached points without a storm nearby yet; `check_trigger.py`). What separates
+storms from cumulus, in order: 700-500 mb and 850-700 mb humidity (dry air aloft mixes into
+thermals and kills them), surface convergence, and a boundary nearby. HRRR's 700 mb
+vertical motion added nothing. Checked on each day while fitted on the other four: when it
+says 0-5 % about 4 % got storms, when it says 30 %+ about 32 % did.
 
 **Chance to reach it today** comes from the last 6 HRRR runs: each run's remaining
 warming until 01Z is added to the observed temperature now (the run's current error fades

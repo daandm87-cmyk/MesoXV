@@ -347,7 +347,23 @@ def analyse(sfc, prof, dx):
     out["lr75"] = (t7 - t5) / np.maximum(z5 - z7, 1) * 1000          # 700-500 hPa lapse rate, C/km
     out.update(visibility(col, hs, u, v, cu, cv, sfc["zs"]))
     out["tconv"] = convective_temperature(col)
+    # storm-trigger inputs where the convective temperature is reached (frame.tc_trigger)
+    out["rh85_70"], out["rh70_50"] = layer_rh(col, 850, 700), layer_rh(col, 700, 500)
+    sig = TRIG_SMOOTH_KM * 1000.0 / dx
+    us, vs = gaussian_filter(sfc["u"], sig), gaussian_filter(sfc["v"], sig)
+    out["conv15"] = -(np.gradient(us, dx, axis=1) + np.gradient(vs, dx, axis=0)) * 1e5
     return {k: np.asarray(a, np.float32) for k, a in out.items()}
+
+
+TRIG_SMOOTH_KM = 15.0       # 10 m wind smoothing for the convergence used by the storm trigger
+
+
+def layer_rh(col, p_bot, p_top):
+    """Mean relative humidity (0-1) of the column levels between p_bot and p_top (hPa)."""
+    p, t, q = col["p"], col["t"], col["q"]
+    rh = q / np.maximum(qsat(t, p), 1e-9)
+    m = (p <= p_bot) & (p >= p_top) & (p < p[0:1] - 1)
+    return (np.where(m, rh, 0).sum(0) / np.maximum(m.sum(0), 1)).astype(np.float32)
 
 
 TC_CIN_OK = -10.0           # J/kg: negative area left anywhere below the EL counts as gone
@@ -359,7 +375,7 @@ TC_STEPS = 7                # bisection steps: 35 K / 2^7 = 0.3 K
 def convective_temperature(col):
     """Convective temperature (K): the surface temperature at which a parcel with the
     100 mb mixed-layer moisture, heated at the surface, rises freely all the way: no more
-    than 10 J/kg of negative area ANYWHERE between the surface and its EL, and 100+ J/kg of
+    than 10 J/kg of negative area ANYWHERE between the surface and its EL, and 250+ J/kg of
     positive area. Unlike the textbook CCL construction this counts a cap above cloud base
     too (e.g. a 700 mb warm nose). NaN where even +20 K isn't enough; t_now - 15 K where
     it's that far below already.

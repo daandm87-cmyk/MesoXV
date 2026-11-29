@@ -103,10 +103,23 @@ def _dep(key, title, units, more, levels=DEP_LEVELS, lines=DEP_LINES, thr=2.0, w
 
 
 # Convective temperature: a parcel can't start colder than the air it sits in, so "how far
-# above" isn't measurable; one orange class for reached (within 1F), purples for still to go.
-TC_LEVELS = [-16, -12, -9, -6, -4, -2, -1, 30]
+# above" isn't measurable. Purples = degrees still to go; reached (within 1F) is split by the
+# storm trigger (frame.tc_trigger) into three oranges, coded 10 / 20 / 30 by _tc_fill.
+TC_LEVELS = [-16, -12, -9, -6, -4, -2, -1, 15, 25, 35]
 TC_CMAP = matplotlib.colors.ListedColormap(["#3f007d", "#54278f", "#6a51a3", "#807dba", "#9e9ac8",
-                                            "#bcbddc", "#dadaeb", "#F3C46A"])
+                                            "#bcbddc", "#dadaeb", "#FBE3B5", "#F0A33A", "#B35806"])
+TC_TICKS = ([-16, -12, -9, -6, -4, -2, -1, 7, 20, 30],
+            ["-16", "-12", "-9", "-6", "-4", "-2", "-1", "cumulus\nlikely", "storms\npossible", "storms\nfavoured"])
+
+
+def _tc_fill(d):
+    diff = (d["t2"] - d["tconv"]) * 1.8
+    trig = d.get("tc_trig")
+    if trig is None:                                  # no trigger: reached, unclassified
+        return np.where(diff >= -1.0, 20.0, diff)
+    lo, hi = 0.08, 0.20                               # frame.TRIG_CLASSES
+    cls = np.where(trig >= hi, 30.0, np.where(trig >= lo, 20.0, 10.0))
+    return np.where(np.isfinite(trig), cls, np.where(diff >= -1.0, 20.0, diff))
 
 BND_OBS, BND_BASE, BND_NEW = "#111111", "#E69F00", "#0072B2"     # black / Okabe-Ito orange / blue
 
@@ -219,10 +232,10 @@ PRODUCTS = {
                     over=[_cin_hatch("mlcin"), RADAR], needs="dmlcape1h",
                     show=(lambda d: np.abs(d["dmlcape1h"]), 250, "no MLCAPE changes of 250+ J/kg in the last hour")),
     "tcdep": dict(title="Convective temperature: observed vs needed",
-                  units="Observed temperature minus the convective temperature (F): degrees still to go  ·  orange = reached"
-                        " (a heated parcel rises freely, no cap left)\ndashed: convective temperature (F)  ·  needs 250+ J/kg CAPE"
-                        " once reached; counts a cap above cloud base too",
-                  fill=(lambda d: (d["t2"] - d["tconv"]) * 1.8, TC_LEVELS, TC_CMAP, "min"),
+                  units="Purples: degrees (F) still to go  ·  oranges: reached, by the chance of a NEW storm within ~90 min"
+                        " (mid/low-level humidity, surface convergence,\nboundary nearby; fitted on 5 test days)  ·"
+                        " dashed: convective temperature (F)  ·  needs 250+ J/kg CAPE; a cap above cloud base counts too",
+                  fill=(_tc_fill, TC_LEVELS, TC_CMAP, "min"), ticks=TC_TICKS,
                   over=[("tc_lines",), RADAR],
                   show=(lambda d: np.where(np.isfinite(d["tconv"]), 1.0, np.nan), 1.0,
                         "no surface-based storms possible from heating alone (more than 36F of warming needed)")),

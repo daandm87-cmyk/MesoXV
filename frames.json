@@ -1,0 +1,627 @@
+{
+ "frames": [
+  {
+   "id": "202606111800",
+   "label": "Thu Jun 11  1:00 PM CDT  (1800Z)",
+   "skip": {
+    "n_plains": {
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bnddens": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606111815",
+   "label": "Thu Jun 11  1:15 PM CDT  (1815Z)",
+   "skip": {
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bnddens": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606111830",
+   "label": "Thu Jun 11  1:30 PM CDT  (1830Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "southeast": {
+     "bnddens": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606111845",
+   "label": "Thu Jun 11  1:45 PM CDT  (1845Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bnddens": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606111900",
+   "label": "Thu Jun 11  2:00 PM CDT  (1900Z)",
+   "skip": {
+    "n_plains": {
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606111915",
+   "label": "Thu Jun 11  2:15 PM CDT  (1915Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606111930",
+   "label": "Thu Jun 11  2:30 PM CDT  (1930Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606111945",
+   "label": "Thu Jun 11  2:45 PM CDT  (1945Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1": "Nothing to show in Southeast: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606112000",
+   "label": "Thu Jun 11  3:00 PM CDT  (2000Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "southeast": {
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112015",
+   "label": "Thu Jun 11  3:15 PM CDT  (2015Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "southeast": {
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112030",
+   "label": "Thu Jun 11  3:30 PM CDT  (2030Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "srh1": "Nothing to show in Southeast: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Southeast: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Southeast: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+)."
+    }
+   }
+  },
+  {
+   "id": "202606112045",
+   "label": "Thu Jun 11  3:45 PM CDT  (2045Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "pchg": "Nothing to show in Southeast: no pressure changes of 1 mb or more in the last hour.",
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1": "Nothing to show in Southeast: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112100",
+   "label": "Thu Jun 11  4:00 PM CDT  (2100Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112115",
+   "label": "Thu Jun 11  4:15 PM CDT  (2115Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112130",
+   "label": "Thu Jun 11  4:30 PM CDT  (2130Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112145",
+   "label": "Thu Jun 11  4:45 PM CDT  (2145Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112200",
+   "label": "Thu Jun 11  5:00 PM CDT  (2200Z)",
+   "skip": {
+    "s_plains": {
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "c_plains": {
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast.",
+     "srh1obs": "Nothing to show in Southeast: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112215",
+   "label": "Thu Jun 11  5:15 PM CDT  (2215Z)",
+   "skip": {
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast."
+    }
+   }
+  },
+  {
+   "id": "202606112230",
+   "label": "Thu Jun 11  5:30 PM CDT  (2230Z)",
+   "skip": {
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast."
+    }
+   }
+  },
+  {
+   "id": "202606112245",
+   "label": "Thu Jun 11  5:45 PM CDT  (2245Z)",
+   "skip": {
+    "n_plains": {
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast."
+    }
+   }
+  },
+  {
+   "id": "202606112300",
+   "label": "Thu Jun 11  6:00 PM CDT  (2300Z)",
+   "skip": {
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    }
+   }
+  },
+  {
+   "id": "202606112315",
+   "label": "Thu Jun 11  6:15 PM CDT  (2315Z)",
+   "skip": {
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast."
+    }
+   }
+  },
+  {
+   "id": "202606112330",
+   "label": "Thu Jun 11  6:30 PM CDT  (2330Z)",
+   "skip": {
+    "iowa": {
+     "lr75": "Nothing to show in Iowa: no 700-500 mb lapse rates of 7 C/km or more.",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+."
+    },
+    "n_plains": {
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast."
+    }
+   }
+  },
+  {
+   "id": "202606112345",
+   "label": "Thu Jun 11  6:45 PM CDT  (2345Z)",
+   "skip": {
+    "iowa": {
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature."
+    },
+    "ohio_valley": {
+     "bndmoist": "Nothing to show in Ohio Valley: no boundaries found, observed or forecast."
+    },
+    "southeast": {
+     "bndmoist": "Nothing to show in Southeast: no boundaries found, observed or forecast."
+    }
+   }
+  },
+  {
+   "id": "202606120000",
+   "label": "Thu Jun 11  7:00 PM CDT  (0000Z)",
+   "skip": {}
+  }
+ ],
+ "regions": [
+  {
+   "id": "plains",
+   "name": "Plains"
+  },
+  {
+   "id": "midwest",
+   "name": "Midwest"
+  },
+  {
+   "id": "iowa",
+   "name": "Iowa"
+  },
+  {
+   "id": "s_plains",
+   "name": "Southern Plains"
+  },
+  {
+   "id": "c_plains",
+   "name": "Central Plains"
+  },
+  {
+   "id": "n_plains",
+   "name": "Northern Plains"
+  },
+  {
+   "id": "ohio_valley",
+   "name": "Ohio Valley"
+  },
+  {
+   "id": "southeast",
+   "name": "Southeast"
+  }
+ ],
+ "products": [
+  {
+   "id": "sfc",
+   "name": "Surface: dewpoint, pressure, wind"
+  },
+  {
+   "id": "mfc",
+   "name": "Moisture convergence + surface wind"
+  },
+  {
+   "id": "pchg",
+   "name": "1-hour pressure change"
+  },
+  {
+   "id": "tddep",
+   "name": "Dewpoint: observed vs HRRR forecast"
+  },
+  {
+   "id": "tdep",
+   "name": "Temperature: observed vs HRRR forecast"
+  },
+  {
+   "id": "cindep",
+   "name": "Cap (MLCIN): observed vs HRRR forecast"
+  },
+  {
+   "id": "bnddens",
+   "name": "Fronts + outflow boundaries: observed vs HRRR"
+  },
+  {
+   "id": "bndmoist",
+   "name": "Moisture boundaries (dryline): observed vs HRRR"
+  },
+  {
+   "id": "sbcape",
+   "name": "Surface-based CAPE + CIN"
+  },
+  {
+   "id": "mlcape",
+   "name": "Mixed-layer CAPE + CIN (100 mb)"
+  },
+  {
+   "id": "mucape",
+   "name": "Most-unstable CAPE"
+  },
+  {
+   "id": "capechg",
+   "name": "1-hour MLCAPE change"
+  },
+  {
+   "id": "cinchg",
+   "name": "1-hour MLCIN change (cap weakening)"
+  },
+  {
+   "id": "tcdep",
+   "name": "Convective temperature: observed vs needed"
+  },
+  {
+   "id": "tcprob",
+   "name": "Chance to reach the convective temperature today"
+  },
+  {
+   "id": "lcl",
+   "name": "Mixed-layer LCL height"
+  },
+  {
+   "id": "lr75",
+   "name": "700-500 mb lapse rate"
+  },
+  {
+   "id": "srh1",
+   "name": "0-1 km storm-relative helicity + Bunkers right mover"
+  },
+  {
+   "id": "srh1obs",
+   "name": "0-1 km SRH: radar-observed vs MesoXV"
+  },
+  {
+   "id": "srh3",
+   "name": "0-3 km storm-relative helicity + Bunkers right mover"
+  },
+  {
+   "id": "shear",
+   "name": "0-6 km bulk shear"
+  },
+  {
+   "id": "stp",
+   "name": "Significant tornado parameter (fixed layer)"
+  },
+  {
+   "id": "tvis",
+   "name": "Tornado visibility: HP / Classic / LP"
+  },
+  {
+   "id": "scp",
+   "name": "Supercell composite (fixed layer)"
+  }
+ ],
+ "updated": "2026-11-29T17:28:12Z",
+ "live": false
+}

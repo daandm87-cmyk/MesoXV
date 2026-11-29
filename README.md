@@ -12,7 +12,7 @@ Live page (when running): https://daandm87-cmyk.github.io/MesoXV/
 | Group | Maps |
 |---|---|
 | Surface | dewpoint, isobars, wind · moisture flux convergence · 1-hour pressure change |
-| Observed vs forecast | dewpoint, temperature and cap (MLCIN): observed minus the baseline HRRR run (shaded) and the newest run (outlines) |
+| Observed vs forecast | dewpoint, temperature and cap (MLCIN): observed minus the baseline HRRR run (shaded) and the newest run (outlines) · boundary position: fronts + outflow boundaries, moisture boundaries (dryline), observed vs both runs |
 | Instability | SB / ML (100 mb) / MU CAPE with CIN · 1-hour MLCAPE change · 1-hour MLCIN change (cap weakening) · ML LCL height · 700-500 mb lapse rate |
 | Wind shear | 0-1 and 0-3 km SRH with Bunkers right-mover motion · 0-6 km bulk shear |
 | Composites | STP (fixed layer) · tornado visibility (HP / Classic / LP) · SCP (fixed layer) |
@@ -55,6 +55,17 @@ minus what HRRR forecast for that same moment, on land only, lightly smoothed:
   surface and profile for that moment. Shown only where the observed or the forecast air
   has MLCAPE of 250+; CIN worse than -300 (or no LFC at all) counts as -300. Orange = cap
   weaker than forecast (opening early), purple = stronger (still capped).
+
+**Boundary position** finds boundaries the same way in the observed surface and in both
+HRRR runs, so their positions can be compared directly: black = observed, orange =
+baseline run, blue = newest run. A boundary is a ridge line of the sharpest contrast
+(smoothed 18 km, pieces of 150 km or more): density (virtual temperature + g/cp x height,
+6 K per 100 km or more) for cold fronts, warm fronts and outflow boundaries, and 2 m
+dewpoint (15 F per 100 km or more) for drylines and moist edges. The shading is how sharp
+the observed contrast is. Water is left out before smoothing so coastlines don't count.
+
+The forecast side of all observed-vs-forecast maps uses HRRR's 15-minute output at exactly
+the frame's time (blending two hours would smear a moving front into two half-fronts).
 
 Checked against MetPy on identical soundings (CAPE within 2-5 %, CIN and LCL height
 essentially identical) and against HRRR's own CAPE fields (correlation 0.995-0.998).

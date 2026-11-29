@@ -20,7 +20,7 @@ import numpy as np
 import eccodes
 
 RTMA_URL = "https://noaa-rtma-pds.s3.amazonaws.com/rtma2p5_ru.{d:%Y%m%d}/rtma2p5_ru.t{d:%H%M}z.2dvaranl_ndfd.grb2"
-HRRR_URL = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{r:%Y%m%d}/conus/hrrr.t{r:%H}z.wrf{kind}f{f:02d}.grib2"
+HRRR_URL = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{r:%Y%m%d}/conus/hrrr.t{r:%H}z.wrf{kind}f{f:02d}.grib2"  # kind: prs, sfc, subh
 
 CACHE = os.environ.get("MESOXV_CACHE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache"))
 UA = {"User-Agent": "MesoXV (storm chasing mesoanalysis)"}
@@ -58,16 +58,17 @@ def read_idx(url):
     return out
 
 
-def _cache_path(url, var, level):
+def _cache_path(url, var, level, step=None):
     rel = url.split(".amazonaws.com/")[1].replace("/", "_")
-    safe = ("%s_%s" % (var, level)).replace(" ", "").replace("/", "-").replace(":", "")
+    # sub-hourly files hold the same field 4 times: the step goes in the name
+    safe = ("%s_%s%s" % (var, level, "_" + step if step else "")).replace(" ", "").replace("/", "-").replace(":", "")
     return os.path.join(CACHE, rel, safe + ".grib2")
 
 
 def fetch(url, wanted, step=None):
     """Download the messages `wanted` [(var, level), ...] from one GRIB2 file.
     Returns {(var, level): path_to_single_message_file}. Cached on disk."""
-    paths = {w: _cache_path(url, *w) for w in wanted}
+    paths = {w: _cache_path(url, *w, step) for w in wanted}
     todo = [w for w in wanted if not os.path.exists(paths[w])]
     if todo:
         idx = read_idx(url)

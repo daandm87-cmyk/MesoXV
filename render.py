@@ -102,7 +102,36 @@ def _dep(key, title, units, more, levels=DEP_LEVELS, lines=DEP_LINES, thr=2.0, w
                 show=(show, thr, why or "observed values are within %g of both HRRR runs" % thr))
 
 
+BND_OBS, BND_BASE, BND_NEW = "#111111", "#E69F00", "#0072B2"     # black / Okabe-Ito orange / blue
+
+
+def _bnd_runs(d):
+    b, n = d.get("_base_run"), d.get("_new_run")
+    s = "black = observed"
+    if b is not None and "bnd_base_dens" in d:
+        s += "  ·  orange = HRRR %sZ baseline (%.0f h fcst)" % (b.strftime("%H"), d["_base_fh"])
+    if n is not None and "bnd_new_dens" in d:
+        s += "  ·  blue = HRRR %sZ (%.0f h)" % (n.strftime("%H"), d["_new_fh"])
+    return s
+
+
+def _bnd(kind, title, what, levels):
+    def show(d):
+        return np.maximum.reduce([d.get("bnd_%s_%s" % (w, kind), np.zeros_like(d["stp"], bool)).astype(float)
+                                  for w in ("obs", "base", "new")])
+    return dict(title=title,
+                units=lambda d: "Shaded: observed %s  ·  boundaries:\n%s" % (what, _bnd_runs(d)),
+                fill=(lambda d: d.get("bnd_obs_%s_g" % kind), levels, "Greys", "max"),
+                over=[("bnd", kind), RADAR], needs="bnd_obs_" + kind,
+                needs_why="The boundary check isn't available for this time.",
+                show=(show, 1.0, "no boundaries found, observed or forecast"))
+
+
 PRODUCTS = {
+    "bnddens": _bnd("dens", "Fronts + outflow boundaries: observed vs HRRR",
+                    "temperature/density contrast (K per 100 km)", [3, 4, 6, 8, 12, 16]),
+    "bndmoist": _bnd("moist", "Moisture boundaries (dryline): observed vs HRRR",
+                     "dewpoint contrast (F per 100 km)", [8, 12, 16, 24, 32, 48]),
     "tddep": _dep("dtd", "Dewpoint: observed vs HRRR forecast", "Dewpoint (F)", "moister",
                   why="observed dewpoints are within 2F of both HRRR runs"),
     "tdep": _dep("dt", "Temperature: observed vs HRRR forecast", "Temperature (F)", "warmer",
@@ -188,7 +217,7 @@ PRODUCTS = {
                    over=[("cin_line", "mlcin"), RADAR], needs="dmlcin1h",
                    show=(lambda d: np.abs(d["dmlcin1h"]), 25, "no MLCIN changes of 25+ J/kg in unstable air in the last hour")),
 }
-ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "cindep", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "lcl", "lr75",
+ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "cindep", "bnddens", "bndmoist", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "lcl", "lr75",
          "srh1", "srh1obs", "srh3", "shear", "stp", "tvis", "scp"]
 
 _FEATURES = {}
@@ -301,6 +330,22 @@ def render(d, grid, product, region, label, source):
             u, v = d[ov[1]] * KT, d[ov[2]] * KT
             ax.barbs(x[::st], y[::st], u[::st, ::st], v[::st, ::st], length=5.2, linewidth=0.55,
                      color=INK, transform=HRRR_CRS, zorder=4)
+        elif kind == "bnd":
+            # forecast boundaries under the observed ones: baseline big orange dots, newest
+            # small blue, observed black on top (a dotted line at 6 km spacing)
+            from matplotlib.lines import Line2D
+            handles = []
+            for who, col, size, lab in (("base", BND_BASE, 22, "HRRR baseline"), ("new", BND_NEW, 7, "HRRR newest"),
+                                        ("obs", BND_OBS, 9, "observed")):
+                m = d.get("bnd_%s_%s" % (who, ov[1]))
+                if m is None:
+                    continue
+                rows, cols = np.nonzero(m)
+                ax.scatter(x[cols], y[rows], s=size, c=col, linewidths=0, transform=HRRR_CRS, zorder=6)
+                handles.append(Line2D([], [], ls="", marker="o", ms=size ** 0.5 + 1, color=col, label=lab))
+            if handles:                     # in the bottom strip, left of the colour bar
+                fig.legend(handles=handles[::-1], loc="lower left", fontsize=8, frameon=False,
+                           bbox_to_anchor=(0.01, 0.3 / fig.get_figheight()), handletextpad=0.2)
         elif kind == "dep_lines":
             a = d.get(ov[1])
             if a is not None and np.isfinite(a).any():

@@ -9,6 +9,7 @@ from scipy.ndimage import gaussian_filter
 import data
 import grids
 import analysis as an
+import boundaries as bnd
 import mrms
 import vad
 
@@ -32,7 +33,7 @@ HRRR_DELAY = dt.timedelta(minutes=55)    # an HRRR run's first hours are up ~50-
 # planned on); "newest" = the run the frame uses. When the newest run IS the baseline (the
 # first hour after a 00/06/12/18Z run comes in), the outlines use the run an hour older,
 # so both layers are always there.
-HRRR_TQ = [("TMP", "2 m above ground"), ("DPT", "2 m above ground"), ("LAND", "surface")]
+HRRR_TQ = [("TMP", "2 m above ground"), ("DPT", "2 m above ground"), ("SPFH", "2 m above ground")]
 BASE_EVERY_H = 6
 LAPSE_T = 0.0065       # K/m: RTMA's 2 m temperature moved to HRRR's terrain height
 LAPSE_TD = 0.0018      # K/m: same for dewpoint
@@ -76,28 +77,34 @@ class Inputs:
         self._rtma_zs = None
         self._tq = {}
 
-    def hrrr_tq(self, run, fxx):
-        """HRRR 2 m temperature and dewpoint (K) on the analysis grid, for one forecast hour."""
-        key = (run, fxx)
-        if key not in self._tq:
-            f, hgrid = data.load(data.hrrr_url(run, fxx, "sfc"), HRRR_TQ)
+    def land(self, run):
+        """HRRR land mask (bool) on the analysis grid; static, so loaded once."""
+        if getattr(self, "_land", None) is None:
+            f, hgrid = data.load(data.hrrr_url(run, 1, "sfc"), [("LAND", "surface")])
             self._ensure_grid(hgrid)
-            self._tq[key] = {"t": self.grid.take(f[HRRR_TQ[0]]), "td": self.grid.take(f[HRRR_TQ[1]]),
-                             "land": self.grid.take(f[HRRR_TQ[2]])}
-            if len(self._tq) > 12:
-                self._tq.pop(next(iter(self._tq)))
-        return self._tq[key]
+            self._land = self.grid.take(f[("LAND", "surface")]) >= 0.5
+        return self._land
 
     def hrrr_tq_at(self, run, valid):
-        """Run `run`'s 2 m temperature/dewpoint at `valid`, linear in time between its hours."""
-        h0 = floor_hour(valid)
-        a = valid.minute / 60.0
-        f0 = int((h0 - run).total_seconds() // 3600)
-        x0 = self.hrrr_tq(run, f0)
-        if a == 0:
-            return x0, f0
-        x1 = self.hrrr_tq(run, f0 + 1)
-        return {k: (1 - a) * x0[k] + a * x1[k] for k in x0}, f0
+        """Run `run`'s 2 m temperature, dewpoint (K) and specific humidity at exactly `valid`:
+        HRRR's 15-minute output (wrfsubhf) between whole hours, the hourly file on them.
+        Exact times matter for boundaries: blending two hours smears a moving front into
+        two half-strength ones. Returns (fields incl. "land", forecast hour)."""
+        mins = int(round((valid - run).total_seconds() / 60.0))
+        key = (run, mins)
+        if key not in self._tq:
+            if mins % 60 == 0:
+                f, hgrid = data.load(data.hrrr_url(run, mins // 60, "sfc"), HRRR_TQ)
+            else:
+                f, hgrid = data.load(data.hrrr_url(run, mins // 60 + 1, "subh"), HRRR_TQ,
+                                     step="%d min fcst" % mins)
+            self._ensure_grid(hgrid)
+            g = self.grid
+            self._tq[key] = {"t": g.take(f[HRRR_TQ[0]]), "td": g.take(f[HRRR_TQ[1]]),
+                             "q": g.take(f[HRRR_TQ[2]]), "land": self.land(run)}
+            if len(self._tq) > 12:
+                self._tq.pop(next(iter(self._tq)))
+        return self._tq[key], mins / 60.0
 
     def _ensure_grid(self, hgrid):
         if self.grid is None:
@@ -235,6 +242,35 @@ def make_frame(inp: Inputs, valid: dt.datetime, model_only=False):
             out.update(cap_departures(inp, valid, run, hs, prof, out))
         except Exception as e:
             print("   cap forecast check unavailable: %s" % e, flush=True)
+        try:
+            out.update(boundary_positions(inp, valid, run, r, hs))
+        except Exception as e:
+            print("   boundary check unavailable: %s" % e, flush=True)
+    return out
+
+
+def boundary_positions(inp, valid, newest, r, hs):
+    """Fronts/outflow (density) and dryline/moisture boundaries, found the same way in the
+    observed surface and in the baseline and newest HRRR runs at exactly `valid`.
+    Keys bnd_<obs|base|new>_<dens|moist> (bool), plus the observed contrast *_g."""
+    zs = hs["zs"]
+    dz = zs - r["zs"]
+    t_obs = r["t"] - LAPSE_T * dz
+    td_obs = np.minimum(r["td"] - LAPSE_TD * dz, t_obs)
+    q_obs = an.q_from_td(td_obs, hs["p"])
+    land, dx = inp.land(newest), inp.grid.dx
+    out = {}
+    got = bnd.find(t_obs, td_obs, q_obs, zs, land, dx)
+    out.update({"bnd_obs_dens": got["dens"], "bnd_obs_moist": got["moist"],
+                "bnd_obs_dens_g": got["dens_g"], "bnd_obs_moist_g": got["moist_g"]})
+    for tag, run in zip(("base", "new"), forecast_runs(newest)):
+        try:
+            f, _ = inp.hrrr_tq_at(run, valid)
+        except data.Missing as e:
+            print("   %s run for the boundary check unavailable: %s" % (tag, e), flush=True)
+            continue
+        got = bnd.find(f["t"], f["td"], f["q"], zs, land, dx)
+        out["bnd_%s_dens" % tag], out["bnd_%s_moist" % tag] = got["dens"], got["moist"]
     return out
 
 
@@ -247,7 +283,7 @@ def cap_departures(inp, valid, newest, hs, prof, obs):
     frame's analysis (RTMA surface + newest HRRR aloft); forecast = the same parcel code on
     each run's own surface and profile at `valid`. dcin_base / dcin_new like departures()."""
     cin_o = np.maximum(np.nan_to_num(obs["mlcin"], nan=CIN_FLOOR), CIN_FLOOR)
-    land = inp.hrrr_tq_at(newest, valid)[0]["land"] >= 0.5
+    land = inp.land(newest)
     out = {}
     for tag, run in zip(("base", "new"), forecast_runs(newest)):
         try:
@@ -291,7 +327,7 @@ def departures(inp, valid, newest, r, zs_model):
             continue
         # land only: over the Great Lakes and the Gulf both sides are mostly model, and
         # RTMA - HRRR there was a lake-sized +6F blob on the first test (2026-06-11)
-        land = f["land"] >= 0.5
+        land = f["land"]
         out["dt_" + tag] = _smooth(np.where(land, (t_obs - f["t"]) * 1.8, np.nan), DEP_SMOOTH)
         out["dtd_" + tag] = _smooth(np.where(land, (td_obs - f["td"]) * 1.8, np.nan), DEP_SMOOTH)
         out["_%s_run" % tag] = run

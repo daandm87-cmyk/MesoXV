@@ -86,21 +86,32 @@ def _runs_text(d):
     return s
 
 
-def _dep(key, what, more):
+CAP_LEVELS = [-150, -100, -50, -25, 25, 50, 100, 150]
+CAP_LINES = [(-150, 2.8), (-100, 2.0), (-50, 1.2), (50, 1.2), (100, 2.0), (150, 2.8)]
+
+
+def _dep(key, title, units, more, levels=DEP_LEVELS, lines=DEP_LINES, thr=2.0, why=None):
     def show(d):
         a = np.abs(d[key + "_base"])
         return np.fmax(a, np.abs(d[key + "_new"])) if key + "_new" in d else a
-    return dict(title="%s: observed vs HRRR forecast" % what,
-                units=lambda d: "%s (F)  ·  %s  ·  orange = %s than forecast" % (what, _runs_text(d), more),
-                fill=(lambda d: d.get(key + "_base"), DEP_LEVELS, "PuOr_r", "both"),
-                over=[("dep_lines", key + "_new"), RADAR], needs=key + "_base",
+    return dict(title=title,
+                units=lambda d: "%s  ·  orange = %s than forecast\n%s" % (units, more, _runs_text(d)),
+                fill=(lambda d: d.get(key + "_base"), levels, "PuOr_r", "both"),
+                over=[("dep_lines", key + "_new", lines), RADAR], needs=key + "_base",
                 needs_why="The baseline HRRR run for this time isn't available.",
-                show=(show, 2.0, "observed %ss are within 2F of both HRRR runs" % what.lower()))
+                show=(show, thr, why or "observed values are within %g of both HRRR runs" % thr))
 
 
 PRODUCTS = {
-    "tddep": _dep("dtd", "Dewpoint", "moister"),
-    "tdep": _dep("dt", "Temperature", "warmer"),
+    "tddep": _dep("dtd", "Dewpoint: observed vs HRRR forecast", "Dewpoint (F)", "moister",
+                  why="observed dewpoints are within 2F of both HRRR runs"),
+    "tdep": _dep("dt", "Temperature: observed vs HRRR forecast", "Temperature (F)", "warmer",
+                 why="observed temperatures are within 2F of both HRRR runs"),
+    "cindep": _dep("dcin", "Cap (MLCIN): observed vs HRRR forecast",
+                   "MLCIN (J/kg) where observed or forecast MLCAPE is 250+ (worse than -300 counts as -300)",
+                   "cap weaker",
+                   levels=CAP_LEVELS, lines=CAP_LINES, thr=25,
+                   why="the observed cap is within 25 J/kg of both HRRR runs wherever there's instability"),
     "sfc": dict(title="Surface: dewpoint, pressure, wind", units="Dewpoint (F)",
                 fill=(lambda d: f_of(d["td2"]), [40, 45, 50, 55, 58, 60, 62, 64, 66, 68, 70, 72, 75], "YlGnBu", "both"),
                 over=[("isobars",), ("temp",), ("barbs", "u10", "v10")]),
@@ -177,7 +188,7 @@ PRODUCTS = {
                    over=[("cin_line", "mlcin"), RADAR], needs="dmlcin1h",
                    show=(lambda d: np.abs(d["dmlcin1h"]), 25, "no MLCIN changes of 25+ J/kg in unstable air in the last hour")),
 }
-ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "lcl", "lr75",
+ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "cindep", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "lcl", "lr75",
          "srh1", "srh1obs", "srh3", "shear", "stp", "tvis", "scp"]
 
 _FEATURES = {}
@@ -294,7 +305,7 @@ def render(d, grid, product, region, label, source):
             a = d.get(ov[1])
             if a is not None and np.isfinite(a).any():
                 halo = [pe.withStroke(linewidth=1.6, foreground="white")]
-                for lev, lw in DEP_LINES:
+                for lev, lw in (ov[2] if len(ov) > 2 else DEP_LINES):
                     c = ax.contour(x, y, a, levels=[lev], colors=DEP_POS if lev > 0 else DEP_NEG,
                                    linewidths=lw, linestyles="solid" if lev > 0 else "dashed",
                                    transform=HRRR_CRS, zorder=3)

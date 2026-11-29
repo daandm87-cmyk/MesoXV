@@ -12,7 +12,7 @@ Live page (when running): https://daandm87-cmyk.github.io/MesoXV/
 | Group | Maps |
 |---|---|
 | Surface | dewpoint, isobars, wind · moisture flux convergence · 1-hour pressure change |
-| Observed vs forecast | dewpoint and temperature: observed minus the baseline HRRR run (shaded) and the newest run (outlines) |
+| Observed vs forecast | dewpoint, temperature and cap (MLCIN): observed minus the baseline HRRR run (shaded) and the newest run (outlines) |
 | Instability | SB / ML (100 mb) / MU CAPE with CIN · 1-hour MLCAPE change · 1-hour MLCIN change (cap weakening) · ML LCL height · 700-500 mb lapse rate |
 | Wind shear | 0-1 and 0-3 km SRH with Bunkers right-mover motion · 0-6 km bulk shear |
 | Composites | STP (fixed layer) · tornado visibility (HP / Classic / LP) · SCP (fixed layer) |
@@ -50,6 +50,11 @@ minus what HRRR forecast for that same moment, on land only, lightly smoothed:
   (dashed = drier or cooler). In the first hour after a 00/06/12/18Z run arrives the
   newest run *is* the baseline, so the outlines use the run an hour older.
 - Orange = more moisture or heating than forecast, purple = less.
+- **Cap (MLCIN):** the observed cap is this frame's own MLCIN (RTMA surface under the
+  newest HRRR profile); the forecast cap is the same parcel code run on each HRRR run's own
+  surface and profile for that moment. Shown only where the observed or the forecast air
+  has MLCAPE of 250+; CIN worse than -300 (or no LFC at all) counts as -300. Orange = cap
+  weaker than forecast (opening early), purple = stronger (still capped).
 
 Checked against MetPy on identical soundings (CAPE within 2-5 %, CIN and LCL height
 essentially identical) and against HRRR's own CAPE fields (correlation 0.995-0.998).

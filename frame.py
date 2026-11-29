@@ -136,15 +136,17 @@ class Inputs:
                "pbl": g.take(sf[("HPBL", "surface")])}
         check = {("%s %s" % w): g.take(sf[w]) for w in HRRR_CHECK} if self.check else {}
         self._hrrr[key] = (sfc, prof, check)
-        if len(self._hrrr) > 6:
+        if len(self._hrrr) > 10:          # newest run's two hours + the forecast-check runs'
             self._hrrr.pop(next(iter(self._hrrr)))
         return self._hrrr[key]
 
-    def hrrr_at(self, valid):
-        """HRRR surface + profile at `valid`, linear in time between two hours."""
+    def hrrr_at(self, valid, run=None):
+        """HRRR surface + profile at `valid`, linear in time between two hours.
+        With `run`: that run only (no falling back to an older one)."""
         h0 = floor_hour(valid)
         a = valid.minute / 60.0
-        run = hrrr_run_for(valid)
+        fixed = run is not None
+        run = run or hrrr_run_for(valid)
         for attempt in range(3):          # newest run not fully posted yet: use the one before
             f0 = int((h0 - run).total_seconds() // 3600)
             try:
@@ -154,7 +156,7 @@ class Inputs:
                 s1, p1, c1 = self.hrrr(run, f0 + 1)
                 break
             except data.Missing:
-                if attempt == 2:
+                if fixed or attempt == 2:
                     raise
                 run -= dt.timedelta(hours=1)
         mix = lambda x, y: (1 - a) * x + a * y
@@ -229,6 +231,39 @@ def make_frame(inp: Inputs, valid: dt.datetime, model_only=False):
             out.update(departures(inp, valid, run, r, hs["zs"]))
         except Exception as e:
             print("   forecast check unavailable: %s" % e, flush=True)
+        try:
+            out.update(cap_departures(inp, valid, run, hs, prof, out))
+        except Exception as e:
+            print("   cap forecast check unavailable: %s" % e, flush=True)
+    return out
+
+
+CIN_FLOOR = -300.0       # J/kg: "capped, period". No LFC at all counts as this too.
+CAP_CAPE_MIN = 250.0     # cap check only where the observed OR the forecast air has MLCAPE 250+
+
+
+def cap_departures(inp, valid, newest, hs, prof, obs):
+    """Observed minus forecast MLCIN (J/kg; + = cap weaker than forecast). Observed = this
+    frame's analysis (RTMA surface + newest HRRR aloft); forecast = the same parcel code on
+    each run's own surface and profile at `valid`. dcin_base / dcin_new like departures()."""
+    cin_o = np.maximum(np.nan_to_num(obs["mlcin"], nan=CIN_FLOOR), CIN_FLOOR)
+    land = inp.hrrr_tq_at(newest, valid)[0]["land"] >= 0.5
+    out = {}
+    for tag, run in zip(("base", "new"), forecast_runs(newest)):
+        try:
+            if run == newest:
+                s, p = hs, prof
+            else:
+                _, s, p, _ = inp.hrrr_at(valid, run)
+        except data.Missing as e:
+            print("   %s run for the cap check unavailable: %s" % (tag, e), flush=True)
+            continue
+        s = dict(s)
+        s["t_model"], s["q_model"], s["p_model"] = s["t"], s["q"], s["p"]
+        cape_f, cin_f = an.ml_cape_cin(s, p)
+        cin_f = np.maximum(np.nan_to_num(cin_f, nan=CIN_FLOOR), CIN_FLOOR)
+        matter = land & ((obs["mlcape"] >= CAP_CAPE_MIN) | (cape_f >= CAP_CAPE_MIN))
+        out["dcin_" + tag] = _smooth(np.where(matter, cin_o - cin_f, np.nan), DEP_SMOOTH)
     return out
 
 

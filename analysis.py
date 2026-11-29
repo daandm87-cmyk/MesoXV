@@ -341,6 +341,13 @@ def analyse(sfc, prof, dx):
     return {k: np.asarray(a, np.float32) for k, a in out.items()}
 
 
+def ml_cape_cin(sfc, prof):
+    """MLCAPE and MLCIN only: the forecast side of the observed-vs-forecast cap map."""
+    col = build_column(sfc, prof)
+    cape, cin, _, _ = parcel(col, *ml_parcel_start(col))
+    return cape, cin
+
+
 def precipitable_water(col):
     """kg/m2 (= mm) from the surface to the top level (100 hPa). Below-ground levels
     are zero-thickness copies of the surface, so they add nothing."""

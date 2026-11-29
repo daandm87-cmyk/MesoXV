@@ -13,7 +13,7 @@ Live page (when running): https://daandm87-cmyk.github.io/MesoXV/
 |---|---|
 | Surface | dewpoint, isobars, wind · moisture flux convergence · 1-hour pressure change |
 | Observed vs forecast | dewpoint, temperature and cap (MLCIN): observed minus the baseline HRRR run (shaded) and the newest run (outlines) · boundary position: fronts + outflow boundaries, moisture boundaries (dryline), observed vs both runs |
-| Instability | SB / ML (100 mb) / MU CAPE with CIN · 1-hour MLCAPE change · 1-hour MLCIN change (cap weakening) · ML LCL height · 700-500 mb lapse rate |
+| Instability | SB / ML (100 mb) / MU CAPE with CIN · 1-hour MLCAPE change · 1-hour MLCIN change (cap weakening) · convective temperature: observed vs needed · chance to reach it today · ML LCL height · 700-500 mb lapse rate |
 | Wind shear | 0-1 and 0-3 km SRH with Bunkers right-mover motion · 0-6 km bulk shear |
 | Composites | STP (fixed layer) · tornado visibility (HP / Classic / LP) · SCP (fixed layer) |
 
@@ -66,6 +66,20 @@ the observed contrast is. Water is left out before smoothing so coastlines don't
 
 The forecast side of all observed-vs-forecast maps uses HRRR's 15-minute output at exactly
 the frame's time (blending two hours would smear a moving front into two half-fronts).
+
+**Convective temperature** is the surface temperature at which a parcel with the 100 mb
+mixed-layer moisture, heated at the surface, rises freely all the way: no more than 10 J/kg
+of negative area anywhere between the surface and its equilibrium level, and at least
+250 J/kg of CAPE. That also counts a cap above cloud base (a 700 mb warm nose), which the
+textbook cloud-base construction misses. The map shows the observed temperature minus it:
+purples = degrees still to go, orange = reached. (A parcel can't start colder than the air
+it sits in, so "how far above" isn't measurable.)
+
+**Chance to reach it today** comes from the last 6 HRRR runs: each run's remaining
+warming until 01Z is added to the observed temperature now (the run's current error fades
+out over about 3 hours), and the chance is the share of runs whose afternoon maximum
+reaches the convective temperature. The convective temperature is kept as it is now; the
+profile aloft isn't re-forecast. Shown during the heating day (12Z-01Z).
 
 Checked against MetPy on identical soundings (CAPE within 2-5 %, CIN and LCL height
 essentially identical) and against HRRR's own CAPE fields (correlation 0.995-0.998).

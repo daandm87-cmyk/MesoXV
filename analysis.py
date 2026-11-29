@@ -165,9 +165,10 @@ def build_column(sfc, prof):
 
 
 # ------------------------------------------------------------------ parcels
-def parcel(col, p0, t0, q0, k_start=None):
-    """Lift a parcel from (p0, t0, q0). Layers below p0 don't count.
-    Returns cape, cin (J/kg, cin <= 0, NaN where no LFC), p_lcl, z_lcl (m AGL)."""
+def _buoyancy_layers(col, p0, t0, q0):
+    """Per layer (L, y, x): positive and negative buoyancy areas (ln p units, x RD = J/kg),
+    plus the layer-edge buoyancies b0/b1 and the LCL pressure. Shared by parcel() and
+    the convective temperature."""
     p, tv_e = col["p"], col["tv"]
     td0 = td_from_q(q0, p0)
     tl = t_lcl(t0, np.minimum(td0, t0))
@@ -194,7 +195,14 @@ def parcel(col, p0, t0, q0, k_start=None):
                    np.maximum(b0, b1) ** 2 / (2 * tot)) * d
     neg = np.where(same, np.where(b0 < 0, 0.5 * (b0 + b1), 0.0),
                    -np.minimum(b0, b1) ** 2 / (2 * tot)) * d
+    return pos, neg, b0, b1, p_l
 
+
+def parcel(col, p0, t0, q0, k_start=None):
+    """Lift a parcel from (p0, t0, q0). Layers below p0 don't count.
+    Returns cape, cin (J/kg, cin <= 0, NaN where no LFC), p_lcl, z_lcl (m AGL)."""
+    p = col["p"]
+    pos, neg, b0, b1, p_l = _buoyancy_layers(col, p0, t0, q0)
     nl = pos.shape[0]
     kk = np.arange(nl)[:, None, None]
     above_lcl = p[1:] <= p_l[None]
@@ -338,7 +346,50 @@ def analyse(sfc, prof, dx):
     z7 = interp_at_p(col["z"], col["p"], np.full_like(sfc["p"], 700.0))
     out["lr75"] = (t7 - t5) / np.maximum(z5 - z7, 1) * 1000          # 700-500 hPa lapse rate, C/km
     out.update(visibility(col, hs, u, v, cu, cv, sfc["zs"]))
+    out["tconv"] = convective_temperature(col)
     return {k: np.asarray(a, np.float32) for k, a in out.items()}
+
+
+TC_CIN_OK = -10.0           # J/kg: negative area left anywhere below the EL counts as gone
+TC_CAPE_MIN = 250.0         # J/kg: a storm-worthy updraft (100 flooded the map with uncapped shower air)
+TC_SPAN = (-15.0, 20.0)     # K around the current surface temperature that is searched
+TC_STEPS = 7                # bisection steps: 35 K / 2^7 = 0.3 K
+
+
+def convective_temperature(col):
+    """Convective temperature (K): the surface temperature at which a parcel with the
+    100 mb mixed-layer moisture, heated at the surface, rises freely all the way: no more
+    than 10 J/kg of negative area ANYWHERE between the surface and its EL, and 100+ J/kg of
+    positive area. Unlike the textbook CCL construction this counts a cap above cloud base
+    too (e.g. a 700 mb warm nose). NaN where even +20 K isn't enough; t_now - 15 K where
+    it's that far below already.
+    Not plain CIN: CIN stops at the FIRST level of free convection, so a thin buoyant layer
+    inside a cool pool, under a strong inversion, read as "no cap" (Streator 2026-06-11 20Z:
+    a 72F parcel had CIN 0 but -170 J/kg at 76F; found 2026-11-29)."""
+    ps, _, q_ml = ml_parcel_start(col)
+    t_now = col["t"][0]
+
+    def ok(t):
+        # never more moisture than the trial temperature can hold (a supersaturated start
+        # would inflate theta-e)
+        pos, neg, _, b1, _ = _buoyancy_layers(col, ps, t, np.minimum(q_ml, qsat(t, ps)))
+        nl = pos.shape[0]
+        kk = np.arange(nl)[:, None, None]
+        el = nl - 1 - np.argmax((pos > 0)[::-1], 0)          # highest layer with buoyancy
+        has = (pos > 0).any(0)
+        below = kk < el[None]
+        neg_total = RD * np.where(below, neg, 0.0).sum(0)
+        pos_total = RD * np.where(kk <= el[None], pos, 0.0).sum(0)
+        return has & (pos_total >= TC_CAPE_MIN) & (neg_total >= TC_CIN_OK)
+
+    lo, hi = t_now + TC_SPAN[0], t_now + TC_SPAN[1]
+    ok_lo, ok_hi = ok(lo), ok(hi)
+    for _ in range(TC_STEPS):
+        mid = 0.5 * (lo + hi)
+        m = ok(mid)
+        hi, lo = np.where(m, mid, hi), np.where(m, lo, mid)
+    tc = np.where(ok_hi, hi, np.nan)
+    return np.where(ok_lo, t_now + TC_SPAN[0], tc).astype(np.float32)
 
 
 def ml_cape_cin(sfc, prof):

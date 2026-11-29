@@ -102,6 +102,12 @@ def _dep(key, title, units, more, levels=DEP_LEVELS, lines=DEP_LINES, thr=2.0, w
                 show=(show, thr, why or "observed values are within %g of both HRRR runs" % thr))
 
 
+# Convective temperature: a parcel can't start colder than the air it sits in, so "how far
+# above" isn't measurable; one orange class for reached (within 1F), purples for still to go.
+TC_LEVELS = [-16, -12, -9, -6, -4, -2, -1, 30]
+TC_CMAP = matplotlib.colors.ListedColormap(["#3f007d", "#54278f", "#6a51a3", "#807dba", "#9e9ac8",
+                                            "#bcbddc", "#dadaeb", "#F3C46A"])
+
 BND_OBS, BND_BASE, BND_NEW = "#111111", "#E69F00", "#0072B2"     # black / Okabe-Ito orange / blue
 
 
@@ -212,12 +218,29 @@ PRODUCTS = {
                     fill=(lambda d: d.get("dmlcape1h"), [-1500, -1000, -500, -250, -100, 100, 250, 500, 1000, 1500], "PuOr_r", "both"),
                     over=[_cin_hatch("mlcin"), RADAR], needs="dmlcape1h",
                     show=(lambda d: np.abs(d["dmlcape1h"]), 250, "no MLCAPE changes of 250+ J/kg in the last hour")),
+    "tcdep": dict(title="Convective temperature: observed vs needed",
+                  units="Observed temperature minus the convective temperature (F): degrees still to go  ·  orange = reached"
+                        " (a heated parcel rises freely, no cap left)\ndashed: convective temperature (F)  ·  needs 250+ J/kg CAPE"
+                        " once reached; counts a cap above cloud base too",
+                  fill=(lambda d: (d["t2"] - d["tconv"]) * 1.8, TC_LEVELS, TC_CMAP, "min"),
+                  over=[("tc_lines",), RADAR],
+                  show=(lambda d: np.where(np.isfinite(d["tconv"]), 1.0, np.nan), 1.0,
+                        "no surface-based storms possible from heating alone (more than 36F of warming needed)")),
+    "tcprob": dict(title="Chance to reach the convective temperature today",
+                   units=lambda d: ("Chance (%%): share of the last %d HRRR runs whose warming until %s, started from the observed temperature now,"
+                                    " reaches it\nhatched: already reached  ·  the convective temperature is kept as it is now"
+                                    " (the profile aloft isn't re-forecast)"
+                                    % (d.get("_tc_runs", 6), d["_tc_end"].strftime("%HZ") if d.get("_tc_end") else "01Z")),
+                   fill=(lambda d: d.get("tc_prob"), [10, 30, 50, 70, 90], "Oranges", "max"),
+                   over=[("tc_reached",), RADAR], needs="tc_prob",
+                   needs_why="Only during the heating day (12Z-01Z) with at least 3 recent HRRR runs.",
+                   show=(lambda d: d["tc_prob"], 10, "no chance of 10% or more to reach the convective temperature")),
     "cinchg": dict(title="1-hour MLCIN change (cap weakening)", units="MLCIN change over the last hour (J/kg), where unstable then and now  ·  orange = cap weakening",
                    fill=(lambda d: d.get("dmlcin1h"), [-100, -50, -25, -10, 10, 25, 50, 100], "PuOr_r", "both"),
                    over=[("cin_line", "mlcin"), RADAR], needs="dmlcin1h",
                    show=(lambda d: np.abs(d["dmlcin1h"]), 25, "no MLCIN changes of 25+ J/kg in unstable air in the last hour")),
 }
-ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "cindep", "bnddens", "bndmoist", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "lcl", "lr75",
+ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "cindep", "bnddens", "bndmoist", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "tcdep", "tcprob", "lcl", "lr75",
          "srh1", "srh1obs", "srh3", "shear", "stp", "tvis", "scp"]
 
 _FEATURES = {}
@@ -346,6 +369,19 @@ def render(d, grid, product, region, label, source):
             if handles:                     # in the bottom strip, left of the colour bar
                 fig.legend(handles=handles[::-1], loc="lower left", fontsize=8, frameon=False,
                            bbox_to_anchor=(0.01, 0.3 / fig.get_figheight()), handletextpad=0.2)
+        elif kind == "tc_lines":
+            tcf = f_of(d["tconv"])
+            if np.isfinite(tcf).any():
+                lv = np.arange(np.floor(np.nanmin(tcf) / 5) * 5, np.nanmax(tcf) + 5, 5)
+                c = ax.contour(x, y, gaussian_filter(np.nan_to_num(tcf, nan=np.nanmean(tcf)), 1.0), levels=lv,
+                               colors="#333333", linewidths=0.6, linestyles="dashed", transform=HRRR_CRS, zorder=3)
+                ax.clabel(c, fmt="%dF", fontsize=7, inline=True)
+        elif kind == "tc_reached":
+            got = np.nan_to_num(d["t2"] - d["tconv"], nan=-99.0)
+            if (got >= 0).any():
+                with matplotlib.rc_context({"hatch.color": INK, "hatch.linewidth": 0.6}):
+                    ax.contourf(x, y, got, levels=[0, 1e4], colors=[matplotlib.colors.to_rgba(INK, 0.02)],
+                                hatches=["////"], transform=HRRR_CRS, zorder=2)
         elif kind == "dep_lines":
             a = d.get(ov[1])
             if a is not None and np.isfinite(a).any():

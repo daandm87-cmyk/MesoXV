@@ -76,6 +76,7 @@ class Inputs:
         self._rtma_grid = None
         self._rtma_zs = None
         self._tq = {}
+        self._t2 = {}
 
     def land(self, run):
         """HRRR land mask (bool) on the analysis grid; static, so loaded once."""
@@ -84,6 +85,23 @@ class Inputs:
             self._ensure_grid(hgrid)
             self._land = self.grid.take(f[("LAND", "surface")]) >= 0.5
         return self._land
+
+    def hrrr_t2(self, run, valid):
+        """Run `run`'s 2 m temperature (K) at exactly `valid` (15-minute output between
+        whole hours). Only TMP: the convective-temperature chance needs it for 6 runs."""
+        mins = int(round((valid - run).total_seconds() / 60.0))
+        key = (run, mins)
+        if key not in self._t2:
+            w = [HRRR_TQ[0]]
+            if mins % 60 == 0:
+                f, hgrid = data.load(data.hrrr_url(run, mins // 60, "sfc"), w)
+            else:
+                f, hgrid = data.load(data.hrrr_url(run, mins // 60 + 1, "subh"), w, step="%d min fcst" % mins)
+            self._ensure_grid(hgrid)
+            self._t2[key] = self.grid.take(f[w[0]])
+            if len(self._t2) > 160:
+                self._t2.pop(next(iter(self._t2)))
+        return self._t2[key]
 
     def hrrr_tq_at(self, run, valid):
         """Run `run`'s 2 m temperature, dewpoint (K) and specific humidity at exactly `valid`:
@@ -246,7 +264,68 @@ def make_frame(inp: Inputs, valid: dt.datetime, model_only=False):
             out.update(boundary_positions(inp, valid, run, r, hs))
         except Exception as e:
             print("   boundary check unavailable: %s" % e, flush=True)
+        try:
+            out.update(tc_chance(inp, valid, run, r, hs, out["tconv"]))
+        except Exception as e:
+            print("   convective-temperature chance unavailable: %s" % e, flush=True)
     return out
+
+
+# Chance to reach the convective temperature: a time-lagged ensemble of the last TC_RUNS
+# HRRR runs. Each run's remaining warming today is added to the OBSERVED temperature now
+# (its current error fades out with an e-folding time), and the share of runs whose
+# afternoon maximum reaches the convective temperature is the chance. The convective
+# temperature itself stays as it is now (the profile aloft isn't re-forecast).
+TC_RUNS = 6
+TC_MIN_RUNS = 3
+TC_DAY_END_UTC = 1          # the heating day ends 01Z (8 PM CDT / 7 PM CST)
+TC_BIAS_EFOLD_H = 3.0       # an observed-vs-forecast difference now fades over ~3 h
+
+
+def heating_hours(valid):
+    """Whole hours left in today's heating day after `valid`; [] at night (01Z-12Z)."""
+    if TC_DAY_END_UTC <= valid.hour < 12:
+        return []
+    end = floor_hour(valid).replace(hour=TC_DAY_END_UTC)
+    if valid.hour >= 12:
+        end += dt.timedelta(days=1)
+    out, h = [], floor_hour(valid) + dt.timedelta(hours=1)
+    while h <= end:
+        out.append(h)
+        h += dt.timedelta(hours=1)
+    return out
+
+
+def tc_chance(inp, valid, newest, r, hs, tconv):
+    hours = heating_hours(valid)
+    if not hours or not np.isfinite(tconv).any():
+        return {}
+    dz = hs["zs"] - r["zs"]                     # work on HRRR's terrain, like departures()
+    t_obs = r["t"] - LAPSE_T * dz
+    tc = tconv - LAPSE_T * dz
+    votes, n = np.zeros_like(t_obs), 0
+    for k in range(TC_RUNS):
+        run = newest - dt.timedelta(hours=k)
+        fmax = 48 if run.hour % 6 == 0 else 18
+        try:
+            now = inp.hrrr_t2(run, valid)
+            best = t_obs.copy()
+            for h in hours:
+                fh = int((h - run).total_seconds() // 3600)
+                if fh > fmax:
+                    break
+                w = np.exp(-(h - valid).total_seconds() / 3600.0 / TC_BIAS_EFOLD_H)
+                best = np.fmax(best, inp.hrrr_t2(run, h) + (t_obs - now) * w)
+        except data.Missing as e:
+            print("   HRRR %sZ skipped for the convective-temperature chance: %s" % (run.strftime("%H"), e), flush=True)
+            continue
+        votes += best >= tc
+        n += 1
+    if n < TC_MIN_RUNS:
+        return {}
+    p = np.where(t_obs >= tc, 1.0, votes / n)
+    p = _smooth(np.where(np.isfinite(tc), p, np.nan), DEP_SMOOTH) * 100.0
+    return {"tc_prob": p, "_tc_runs": n, "_tc_end": hours[-1]}
 
 
 def boundary_positions(inp, valid, newest, r, hs):

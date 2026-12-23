@@ -1,0 +1,1229 @@
+{
+ "frames": [
+  {
+   "id": "202612232030",
+   "label": "Wed Dec 23  2:30 PM CST  (2030Z)",
+   "skip": {
+    "midwest": {
+     "cindep": "Nothing to show in Midwest: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "capechg": "Nothing to show in Midwest: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Southern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cindep": "Nothing to show in Ohio Valley: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour."
+    }
+   }
+  },
+  {
+   "id": "202612232045",
+   "label": "Wed Dec 23  2:45 PM CST  (2045Z)",
+   "skip": {
+    "midwest": {
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232100",
+   "label": "Wed Dec 23  3:00 PM CST  (2100Z)",
+   "skip": {
+    "midwest": {
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour."
+    },
+    "iowa": {
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "s_plains": {
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Southern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour."
+    }
+   }
+  },
+  {
+   "id": "202612232115",
+   "label": "Wed Dec 23  3:15 PM CST  (2115Z)",
+   "skip": {
+    "midwest": {
+     "cindep": "Nothing to show in Midwest: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Iowa: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Iowa: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Southern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232130",
+   "label": "Wed Dec 23  3:30 PM CST  (2130Z)",
+   "skip": {
+    "midwest": {
+     "cindep": "Nothing to show in Midwest: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "mfc": "Nothing to show in Iowa: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Iowa: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Iowa: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Southern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Central Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cindep": "Nothing to show in Ohio Valley: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232145",
+   "label": "Wed Dec 23  3:45 PM CST  (2145Z)",
+   "skip": {
+    "plains": {
+     "tcprob": "Nothing to show in Plains: no chance of 10% or more to reach the convective temperature."
+    },
+    "midwest": {
+     "cindep": "Nothing to show in Midwest: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "s_plains": {
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Southern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232200",
+   "label": "Wed Dec 23  4:00 PM CST  (2200Z)",
+   "skip": {
+    "midwest": {
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "s_plains": {
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232215",
+   "label": "Wed Dec 23  4:15 PM CST  (2215Z)",
+   "skip": {
+    "plains": {
+     "tcprob": "Nothing to show in Plains: no chance of 10% or more to reach the convective temperature."
+    },
+    "midwest": {
+     "capechg": "Nothing to show in Midwest: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Iowa: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Iowa: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bndmoist": "Nothing to show in Northern Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232230",
+   "label": "Wed Dec 23  4:30 PM CST  (2230Z)",
+   "skip": {
+    "plains": {
+     "tcprob": "Nothing to show in Plains: no chance of 10% or more to reach the convective temperature."
+    },
+    "midwest": {
+     "cindep": "Nothing to show in Midwest: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "capechg": "Nothing to show in Midwest: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "mfc": "Nothing to show in Iowa: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Iowa: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Iowa: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Southern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Southern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Northern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232245",
+   "label": "Wed Dec 23  4:45 PM CST  (2245Z)",
+   "skip": {
+    "plains": {
+     "tcprob": "Nothing to show in Plains: no chance of 10% or more to reach the convective temperature."
+    },
+    "midwest": {
+     "cindep": "Nothing to show in Midwest: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "mfc": "Nothing to show in Iowa: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232300",
+   "label": "Wed Dec 23  5:00 PM CST  (2300Z)",
+   "skip": {
+    "plains": {
+     "tcprob": "Nothing to show in Plains: no chance of 10% or more to reach the convective temperature."
+    },
+    "midwest": {
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature."
+    },
+    "iowa": {
+     "mfc": "Nothing to show in Iowa: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Iowa: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Iowa: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bndmoist": "Nothing to show in Northern Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232315",
+   "label": "Wed Dec 23  5:15 PM CST  (2315Z)",
+   "skip": {
+    "plains": {
+     "tcprob": "Nothing to show in Plains: no chance of 10% or more to reach the convective temperature."
+    },
+    "midwest": {
+     "cindep": "Nothing to show in Midwest: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Midwest: no SBCAPE of 250 J/kg or more.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature.",
+     "stp": "Nothing to show in Midwest: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Midwest: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "iowa": {
+     "mfc": "Nothing to show in Iowa: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Iowa: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Iowa: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Southern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Southern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bndmoist": "Nothing to show in Northern Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  },
+  {
+   "id": "202612232330",
+   "label": "Wed Dec 23  5:30 PM CST  (2330Z)",
+   "skip": {
+    "plains": {
+     "tcprob": "Nothing to show in Plains: no chance of 10% or more to reach the convective temperature."
+    },
+    "midwest": {
+     "sbcape": "Nothing to show in Midwest: no SBCAPE of 250 J/kg or more.",
+     "cinchg": "Nothing to show in Midwest: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Midwest: no chance of 10% or more to reach the convective temperature.",
+     "stp": "Nothing to show in Midwest: no STP of 0.5 or more.",
+     "tvis": "Nothing to show in Midwest: no STP of 0.5 or more, so no tornado environment to rate."
+    },
+    "iowa": {
+     "mfc": "Nothing to show in Iowa: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Iowa: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Iowa: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Iowa: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Iowa: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Iowa: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Iowa: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Iowa: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Iowa: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Iowa: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Iowa: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Iowa: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Iowa: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Iowa: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Iowa: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Iowa: no SCP of 1 or more."
+    },
+    "s_plains": {
+     "mfc": "Nothing to show in Southern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Southern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "sbcape": "Nothing to show in Southern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Southern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Southern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Southern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Southern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Southern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Southern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Southern Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "stp": "Nothing to show in Southern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Southern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Southern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Southern Plains: no SCP of 1 or more."
+    },
+    "c_plains": {
+     "mfc": "Nothing to show in Central Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Central Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Central Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Central Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Central Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Central Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Central Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Central Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Central Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Central Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh1obs": "Nothing to show in Central Plains: no radar measures (or MesoXV has) 0-1 km SRH of 100+.",
+     "srh3": "Nothing to show in Central Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Central Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Central Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Central Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Central Plains: no SCP of 1 or more."
+    },
+    "n_plains": {
+     "mfc": "Nothing to show in Northern Plains: no moisture convergence of 2+ g/kg per hour with dewpoints of 50F or more.",
+     "cindep": "Nothing to show in Northern Plains: the observed cap is within 25 J/kg of both HRRR runs wherever there's instability.",
+     "bnddens": "Nothing to show in Northern Plains: no boundaries found, observed or forecast.",
+     "sbcape": "Nothing to show in Northern Plains: no SBCAPE of 250 J/kg or more.",
+     "mlcape": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more.",
+     "mucape": "Nothing to show in Northern Plains: no MUCAPE of 250 J/kg or more.",
+     "capechg": "Nothing to show in Northern Plains: no MLCAPE changes of 250+ J/kg in the last hour.",
+     "cinchg": "Nothing to show in Northern Plains: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Northern Plains: no chance of 10% or more to reach the convective temperature.",
+     "lcl": "Nothing to show in Northern Plains: no MLCAPE of 250 J/kg or more, so LCL heights don't matter here.",
+     "srh1": "Nothing to show in Northern Plains: no 0-1 km SRH of 100+ where there's instability (MLCAPE 100+).",
+     "srh3": "Nothing to show in Northern Plains: no 0-3 km SRH of 150+ where there's instability (MUCAPE 100+).",
+     "shear": "Nothing to show in Northern Plains: no 0-6 km shear of 35+ kt where there's instability (MUCAPE 100+).",
+     "stp": "Nothing to show in Northern Plains: no STP of 0.5 or more.",
+     "lowcape": "Nothing to show in Northern Plains: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km shear).",
+     "tvis": "Nothing to show in Northern Plains: no STP of 0.5 or more, so no tornado environment to rate.",
+     "scp": "Nothing to show in Northern Plains: no SCP of 1 or more."
+    },
+    "ohio_valley": {
+     "cinchg": "Nothing to show in Ohio Valley: no MLCIN changes of 25+ J/kg in unstable air in the last hour.",
+     "tcprob": "Nothing to show in Ohio Valley: no chance of 10% or more to reach the convective temperature."
+    }
+   }
+  }
+ ],
+ "regions": [
+  {
+   "id": "plains",
+   "name": "Plains"
+  },
+  {
+   "id": "midwest",
+   "name": "Midwest"
+  },
+  {
+   "id": "iowa",
+   "name": "Iowa"
+  },
+  {
+   "id": "s_plains",
+   "name": "Southern Plains"
+  },
+  {
+   "id": "c_plains",
+   "name": "Central Plains"
+  },
+  {
+   "id": "n_plains",
+   "name": "Northern Plains"
+  },
+  {
+   "id": "ohio_valley",
+   "name": "Ohio Valley"
+  },
+  {
+   "id": "southeast",
+   "name": "Southeast"
+  }
+ ],
+ "products": [
+  {
+   "id": "sfc",
+   "name": "Surface: dewpoint, pressure, wind"
+  },
+  {
+   "id": "mfc",
+   "name": "Moisture convergence + surface wind"
+  },
+  {
+   "id": "pchg",
+   "name": "1-hour pressure change"
+  },
+  {
+   "id": "tddep",
+   "name": "Dewpoint: observed vs HRRR forecast"
+  },
+  {
+   "id": "tdep",
+   "name": "Temperature: observed vs HRRR forecast"
+  },
+  {
+   "id": "cindep",
+   "name": "Cap (MLCIN): observed vs HRRR forecast"
+  },
+  {
+   "id": "bnddens",
+   "name": "Fronts + outflow boundaries: observed vs HRRR"
+  },
+  {
+   "id": "bndmoist",
+   "name": "Moisture boundaries (dryline): observed vs HRRR"
+  },
+  {
+   "id": "sbcape",
+   "name": "Surface-based CAPE + CIN"
+  },
+  {
+   "id": "mlcape",
+   "name": "Mixed-layer CAPE + CIN (100 mb)"
+  },
+  {
+   "id": "mucape",
+   "name": "Most-unstable CAPE"
+  },
+  {
+   "id": "capechg",
+   "name": "1-hour MLCAPE change"
+  },
+  {
+   "id": "cinchg",
+   "name": "1-hour MLCIN change (cap weakening)"
+  },
+  {
+   "id": "tcdep",
+   "name": "Convective temperature: observed vs needed"
+  },
+  {
+   "id": "tcprob",
+   "name": "Chance to reach the convective temperature today"
+  },
+  {
+   "id": "lcl",
+   "name": "Mixed-layer LCL height"
+  },
+  {
+   "id": "lr75",
+   "name": "700-500 mb lapse rate"
+  },
+  {
+   "id": "srh1",
+   "name": "0-1 km storm-relative helicity + Bunkers right mover"
+  },
+  {
+   "id": "srh1obs",
+   "name": "0-1 km SRH: radar-observed vs MesoXV"
+  },
+  {
+   "id": "srh3",
+   "name": "0-3 km storm-relative helicity + Bunkers right mover"
+  },
+  {
+   "id": "shear",
+   "name": "0-6 km bulk shear"
+  },
+  {
+   "id": "stp",
+   "name": "Significant tornado parameter (fixed layer)"
+  },
+  {
+   "id": "lowcape",
+   "name": "Low-CAPE tornado setup: low / medium / high"
+  },
+  {
+   "id": "tvis",
+   "name": "Tornado visibility: HP / Classic / LP"
+  },
+  {
+   "id": "scp",
+   "name": "Supercell composite (fixed layer)"
+  }
+ ],
+ "updated": "2026-12-23T23:46:25Z",
+ "live": true
+}

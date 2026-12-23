@@ -272,7 +272,40 @@ def make_frame(inp: Inputs, valid: dt.datetime, model_only=False):
             out["tc_trig"] = tc_trigger(out, inp.grid.dx)
         except Exception as e:
             print("   storm trigger unavailable: %s" % e, flush=True)
+        try:
+            out.update(low_cape(out, inp.grid.dx))
+        except Exception as e:
+            print("   low-CAPE map unavailable: %s" % e, flush=True)
     return out
+
+
+# Low-CAPE tornado setup (cool-season, high shear). Tested 2026-12-23 on Nov-Mar days
+# 2019-2025 in the Ohio Valley: STP still ranks these days, but winter tornadoes happen
+# far below the usual cut-offs. Levels: 1 = STP LC_STP[0]+ nearby, no storm yet; 2 = the
+# same with a 40 dBZ storm nearby; 3 = STP LC_STP[1]+ and a storm. "Nearby" = 40 km.
+# The levels held in every CAPE range on those winter days, so they are drawn above
+# LC_CAPE[1] too; lc_more marks that part, and a region that is mostly lc_more (spring) is
+# skipped in favour of the STP map (render.worth_showing).
+LC_CAPE = (25.0, 1000.0)    # J/kg, highest SBCAPE within LC_NEAR_KM: some at all, low-CAPE limit
+LC_SHEAR_MS = 18.0          # 0-6 km shear, 35 kt
+LC_STP = (0.2, 1.0)
+LC_STORM_DBZ = 40.0
+LC_NEAR_KM = 40.0
+
+
+def low_cape(d, dx_m):
+    """lowcape: 0 = no setup, 1/2/3 = low/medium/high. lc_more: 1 where that has CAPE over the limit."""
+    from scipy.ndimage import maximum_filter
+    r = int(round(LC_NEAR_KM * 1000.0 / dx_m))
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    circle = yy ** 2 + xx ** 2 <= (r + 0.3) ** 2
+    near = lambda a: maximum_filter(np.nan_to_num(a, nan=0.0), footprint=circle)
+    cape, stp = near(d["sbcape"]), near(d["stp"])
+    storm = near(d["refl"]) >= LC_STORM_DBZ if d.get("refl") is not None else np.zeros(stp.shape, bool)
+    sheared = np.nan_to_num(d["bwd6"], nan=0.0) >= LC_SHEAR_MS
+    setup = sheared & (cape >= LC_CAPE[0]) & (stp >= LC_STP[0])
+    level = np.where(setup, np.where(storm, np.where(stp >= LC_STP[1], 3.0, 2.0), 1.0), 0.0)
+    return {"lowcape": level.astype(np.float32), "lc_more": (setup & (cape > LC_CAPE[1])).astype(np.float32)}
 
 
 # Where the convective temperature is reached, how likely is a NEW storm (MRMS 40 dBZ within

@@ -108,6 +108,9 @@ def _dep(key, title, units, more, levels=DEP_LEVELS, lines=DEP_LINES, thr=2.0, w
 TC_LEVELS = [-16, -12, -9, -6, -4, -2, -1, 15, 25, 35]
 TC_CMAP = matplotlib.colors.ListedColormap(["#3f007d", "#54278f", "#6a51a3", "#807dba", "#9e9ac8",
                                             "#bcbddc", "#dadaeb", "#FBE3B5", "#F0A33A", "#B35806"])
+# Low-CAPE tornado setup (frame.low_cape): one purple, darker = higher level
+LC_CMAP = matplotlib.colors.ListedColormap(["#d3c6e6", "#9474bd", "#3f1f6b"])
+LC_TICKS = ([1, 2, 3], ["Low: STP 0.2+, no storm yet", "Medium: STP 0.2-1 and a storm", "High: STP 1+ and a storm"])
 TC_TICKS = ([-16, -12, -9, -6, -4, -2, -1, 7, 20, 30],
             ["-16", "-12", "-9", "-6", "-4", "-2", "-1", "cumulus\nlikely", "storms\npossible", "storms\nfavoured"])
 
@@ -208,6 +211,12 @@ PRODUCTS = {
                 fill=(lambda d: d["stp"], [0.5, 1, 2, 3, 4, 6, 8, 10], "magma_r", "max"),
                 over=[_cin_hatch("mlcin"), RADAR],
                 show=(lambda d: d["stp"], 0.5, "no STP of 0.5 or more")),
+    "lowcape": dict(title="Low-CAPE tornado setup: low / medium / high",
+                    units="Where there is any CAPE and 35+ kt of 0-6 km shear  ·  STP and storms (40+ dBZ) count within 40 km (25 mi)\n"
+                          "hatched: over 1000 J/kg of CAPE, check the STP map too  ·  an index from past winter days, not a probability",
+                    fill=(lambda d: d["lowcape"], [0.5, 1.5, 2.5, 3.5], LC_CMAP, "neither"), ticks=LC_TICKS,
+                    over=[("lc_more",), ("radar", "edge")], needs="lowcape", needs_why="The low-CAPE check failed for this frame.",
+                    show="lowcape"),
     "scp": dict(title="Supercell composite (fixed layer)", units="SCP",
                 fill=(lambda d: d["scp"], [1, 2, 4, 6, 8, 12, 16, 20], "BuPu", "max"),
                 over=[_cin_hatch("mlcin"), RADAR],
@@ -254,7 +263,7 @@ PRODUCTS = {
                    show=(lambda d: np.abs(d["dmlcin1h"]), 25, "no MLCIN changes of 25+ J/kg in unstable air in the last hour")),
 }
 ORDER = ["sfc", "mfc", "pchg", "tddep", "tdep", "cindep", "bnddens", "bndmoist", "sbcape", "mlcape", "mucape", "capechg", "cinchg", "tcdep", "tcprob", "lcl", "lr75",
-         "srh1", "srh1obs", "srh3", "shear", "stp", "tvis", "scp"]
+         "srh1", "srh1obs", "srh3", "shear", "stp", "lowcape", "tvis", "scp"]
 
 _FEATURES = {}
 
@@ -291,6 +300,15 @@ def worth_showing(d, grid, product, region):
             return False, "No radar wind profiles reaching 1 km in %s at this time." % name
         if max(max(o["obs"], o["ana"]) for o in pts) < 100:
             return False, "Nothing to show in %s: no radar measures (or MesoXV has) 0-1 km SRH of 100+." % name
+        return True, ""
+    if rule == "lowcape":
+        m = region_mask(grid, region)
+        lv, more = d["lowcape"][m] >= 1, d["lc_more"][m] > 0
+        if not lv.any():
+            return False, ("Nothing to show in %s: no low-CAPE tornado setup (STP of 0.2+ with 35+ kt of 0-6 km "
+                           "shear)." % name)
+        if more.sum() > 0.5 * lv.sum():           # spring: the usual STP map is the one to use
+            return False, "Most of the tornado setup in %s has more than 1000 J/kg of CAPE: use the STP map." % name
         return True, ""
     fn, thr, why = rule
     vals = np.asarray(fn(d))[region_mask(grid, region)]
@@ -406,9 +424,17 @@ def render(d, grid, product, region, label, source):
                     c.set_path_effects([pe.withStroke(linewidth=lw + 1.2, foreground="white")])
                     for t in ax.clabel(c, fmt="%+d", fontsize=7.5, inline=True):
                         t.set_path_effects(halo)
+        elif kind == "lc_more":
+            more = d["lc_more"]
+            if more.any():
+                with matplotlib.rc_context({"hatch.color": "#ffffff", "hatch.linewidth": 0.7}):
+                    ax.contourf(x, y, more, levels=[0.5, 1.5], colors=[matplotlib.colors.to_rgba("#ffffff", 0.02)],
+                                hatches=["////"], transform=HRRR_CRS, zorder=2)
         elif kind == "radar":
             if d.get("refl") is not None:
                 z = gaussian_filter(d["refl"], 0.6)
+                if len(ov) > 1:                       # white edge, for maps with dark shading
+                    ax.contour(x, y, z, levels=[35, 50], colors="white", linewidths=[2.0, 2.6], transform=HRRR_CRS, zorder=4)
                 ax.contour(x, y, z, levels=[35, 50], colors=["#5a5a5a", "#111111"], linewidths=[0.6, 1.1],
                            transform=HRRR_CRS, zorder=4)
         elif kind == "vad":

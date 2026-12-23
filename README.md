@@ -15,7 +15,7 @@ Live page (when running): https://daandm87-cmyk.github.io/MesoXV/
 | Observed vs forecast | dewpoint, temperature and cap (MLCIN): observed minus the baseline HRRR run (shaded) and the newest run (outlines) · boundary position: fronts + outflow boundaries, moisture boundaries (dryline), observed vs both runs |
 | Instability | SB / ML (100 mb) / MU CAPE with CIN · 1-hour MLCAPE change · 1-hour MLCIN change (cap weakening) · convective temperature: observed vs needed · chance to reach it today · ML LCL height · 700-500 mb lapse rate |
 | Wind shear | 0-1 and 0-3 km SRH with Bunkers right-mover motion · 0-6 km bulk shear |
-| Composites | STP (fixed layer) · tornado visibility (HP / Classic / LP) · SCP (fixed layer) |
+| Composites | STP (fixed layer) · low-CAPE tornado setup (low / medium / high) · tornado visibility (HP / Classic / LP) · SCP (fixed layer) |
 
 US units (F, kt, J/kg, m2/s2, mb); times in US Central and UTC. Palettes avoid
 red/green contrasts.
@@ -39,6 +39,17 @@ stronger of the anvil-level (300 mb) and surface storm-relative winds, nudged by
 precipitable water, shown where STP is 0.5 or more, with the critical-angle band
 (85-95 degrees) hatched. Here the surface wind is the 15-minute RTMA analysis and the
 storm motion is the SPC-convention Bunkers right mover.
+
+**Low-CAPE tornado setup** is for high-shear, low-CAPE days, mostly in the cool season,
+when STP stays under its usual cut-offs. It needs some CAPE and 35+ kt of 0-6 km shear,
+and counts STP and storms (40+ dBZ on radar) within 40 km: low = STP 0.2+ and no storm yet,
+medium = STP 0.2-1 with a storm, high = STP 1+ with a storm. White hatching marks more than
+1000 J/kg of CAPE; when most of the setup is like that (spring), the map is skipped and
+STP is the one to use. Checked on 56 frames from Nov-Mar 2020-2025 in the Ohio Valley, with
+126 tornadoes: high covered 3 % of the area with 14 times the average tornado rate, medium
+4 % with 5 times. Medium or high showed up in all 25 tornado frames, but also in 23 of 31
+frames from days with an SPC tornado risk and no tornado, and 38 of the 126 tornadoes were
+outside every level. It's an index, not a probability.
 
 **Observed vs forecast** is the start of an early-warning set: where is the real
 atmosphere drifting away from the forecast? The 15-minute RTMA dewpoint and temperature

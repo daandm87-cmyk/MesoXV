@@ -110,7 +110,7 @@ TC_CMAP = matplotlib.colors.ListedColormap(["#3f007d", "#54278f", "#6a51a3", "#8
                                             "#bcbddc", "#dadaeb", "#FBE3B5", "#F0A33A", "#B35806"])
 # Low-CAPE tornado setup (frame.low_cape): one purple, darker = higher level
 LC_CMAP = matplotlib.colors.ListedColormap(["#d3c6e6", "#9474bd", "#3f1f6b"])
-LC_TICKS = ([1, 2, 3], ["Low: STP 0.2+, no storm yet", "Medium: STP 0.2-1 and a storm", "High: STP 1+ and a storm"])
+LC_TICKS = ([1, 2, 3], ["Low: STP 0.2+", "Medium: STP 0.5+ and a storm", "High: STP 1+ and a storm"])
 TC_TICKS = ([-16, -12, -9, -6, -4, -2, -1, 7, 20, 30],
             ["-16", "-12", "-9", "-6", "-4", "-2", "-1", "cumulus\nlikely", "storms\npossible", "storms\nfavoured"])
 

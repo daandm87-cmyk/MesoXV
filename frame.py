@@ -281,14 +281,14 @@ def make_frame(inp: Inputs, valid: dt.datetime, model_only=False):
 
 # Low-CAPE tornado setup (cool-season, high shear). Tested 2026-12-23 on Nov-Mar days
 # 2019-2025 in the Ohio Valley: STP still ranks these days, but winter tornadoes happen
-# far below the usual cut-offs. Levels: 1 = STP LC_STP[0]+ nearby, no storm yet; 2 = the
-# same with a 40 dBZ storm nearby; 3 = STP LC_STP[1]+ and a storm. "Nearby" = 40 km.
+# far below the usual cut-offs. Levels: 1 = STP LC_STP[0]+ nearby; 2 = STP LC_STP[1]+ and a
+# 40 dBZ storm nearby; 3 = STP LC_STP[2]+ and a storm. "Nearby" = 40 km. Same as HRRR Trends.
 # The levels held in every CAPE range on those winter days, so they are drawn above
 # LC_CAPE[1] too; lc_more marks that part, and a region that is mostly lc_more (spring) is
 # skipped in favour of the STP map (render.worth_showing).
 LC_CAPE = (25.0, 1000.0)    # J/kg, highest SBCAPE within LC_NEAR_KM: some at all, low-CAPE limit
 LC_SHEAR_MS = 18.0          # 0-6 km shear, 35 kt
-LC_STP = (0.2, 1.0)
+LC_STP = (0.2, 0.5, 1.0)    # low, medium, high
 LC_STORM_DBZ = 40.0
 LC_NEAR_KM = 40.0
 
@@ -304,7 +304,9 @@ def low_cape(d, dx_m):
     storm = near(d["refl"]) >= LC_STORM_DBZ if d.get("refl") is not None else np.zeros(stp.shape, bool)
     sheared = np.nan_to_num(d["bwd6"], nan=0.0) >= LC_SHEAR_MS
     setup = sheared & (cape >= LC_CAPE[0]) & (stp >= LC_STP[0])
-    level = np.where(setup, np.where(storm, np.where(stp >= LC_STP[1], 3.0, 2.0), 1.0), 0.0)
+    level = setup.astype(np.float32)
+    level[setup & storm & (stp >= LC_STP[1])] = 2.0
+    level[setup & storm & (stp >= LC_STP[2])] = 3.0
     return {"lowcape": level.astype(np.float32), "lc_more": (setup & (cape > LC_CAPE[1])).astype(np.float32)}
 
 

@@ -42,14 +42,14 @@ storm motion is the SPC-convention Bunkers right mover.
 
 **Low-CAPE tornado setup** is for high-shear, low-CAPE days, mostly in the cool season,
 when STP stays under its usual cut-offs. It needs some CAPE and 35+ kt of 0-6 km shear,
-and counts STP and storms (40+ dBZ on radar) within 40 km: low = STP 0.2+ and no storm yet,
-medium = STP 0.2-1 with a storm, high = STP 1+ with a storm. White hatching marks more than
-1000 J/kg of CAPE; when most of the setup is like that (spring), the map is skipped and
-STP is the one to use. Checked on 56 frames from Nov-Mar 2020-2025 in the Ohio Valley, with
-126 tornadoes: high covered 3 % of the area with 14 times the average tornado rate, medium
-4 % with 5 times. Medium or high showed up in all 25 tornado frames, but also in 23 of 31
-frames from days with an SPC tornado risk and no tornado, and 38 of the 126 tornadoes were
-outside every level. It's an index, not a probability.
+and counts STP and storms (40+ dBZ on radar) within 40 km: low = STP 0.2+, medium = STP
+0.5+ with a storm, high = STP 1+ with a storm (the same levels as HRRR Trends' forecast
+map). White hatching marks more than 1000 J/kg of CAPE; when most of the setup is like that
+(spring), the map is skipped and STP is the one to use. Checked on 56 frames from Nov-Mar
+2020-2025 in the Ohio Valley, with 126 tornadoes: high covered 3 % of the area with 14 times
+the average tornado rate, medium 2 % with 6 times. Medium or high showed up in 23 of 25
+tornado frames, but also in 17 of 31 frames from days with an SPC tornado risk and no
+tornado, and 38 of the 126 tornadoes were outside every level. It's an index, not a probability.
 
 **Observed vs forecast** is the start of an early-warning set: where is the real
 atmosphere drifting away from the forecast? The 15-minute RTMA dewpoint and temperature
